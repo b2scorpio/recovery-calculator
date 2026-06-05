@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>본전 회복 계산기 Pro</title>
+<style>
+body{background:#111827;color:#f3f4f6;font-family:Arial,sans-serif;max-width:700px;margin:30px auto;padding:20px}
+.card{background:#1f2937;border-radius:16px;padding:24px}
+h1{text-align:center}
+input[type=number]{width:100%;padding:12px;font-size:22px;border-radius:8px;border:none}
+input[type=range]{width:100%;margin-top:15px}
+.result{font-size:42px;font-weight:bold;text-align:center;margin:20px 0;color:#22c55e}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{border:1px solid #374151;padding:8px;text-align:center}
+th{background:#374151}
+.small{text-align:center;color:#9ca3af}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>📈 본전 회복 계산기 Pro</h1>
+
+<input type="number" id="loss" value="20" min="0" max="99.99" step="0.01">
+<input type="range" id="slider" min="0" max="90" value="20">
+
+<div class="result" id="result"></div>
+
+<div class="small">손실률만 입력하면 본전 회복에 필요한 상승률 계산</div>
+
+<table>
+<tr><th>손실률</th><th>회복 필요 상승률</th></tr>
+<tr><td>10%</td><td>11.11%</td></tr>
+<tr><td>20%</td><td>25.00%</td></tr>
+<tr><td>30%</td><td>42.86%</td></tr>
+<tr><td>50%</td><td>100.00%</td></tr>
+<tr><td>80%</td><td>400.00%</td></tr>
+</table>
+</div>
+
+<script>
+const loss=document.getElementById('loss');
+const slider=document.getElementById('slider');
+const result=document.getElementById('result');
+
+function calc(){
+ let v=parseFloat(loss.value);
+ if(isNaN(v)||v<0||v>=100){result.innerHTML='입력 오류';return;}
+ let r=((1/(1-v/100))-1)*100;
+ result.innerHTML=`-${v}% → +${r.toFixed(2)}% 필요`;
+ slider.value=Math.min(v,90);
+}
+loss.addEventListener('input',calc);
+slider.addEventListener('input',()=>{loss.value=slider.value;calc();});
+calc();
+</script>
+</body>
+</html>
